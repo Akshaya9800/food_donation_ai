@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Admin dashboard{% endblock %}
+{% block content %}
+<h3 class="mb-3">Administration</h3>
+<div class="row g-3 text-center mb-4">
+  <div class="col-6 col-md"><div class="stat"><div class="num">{{ stats.users }}</div>Users</div></div>
+  <div class="col-6 col-md"><div class="stat"><div class="num">{{ stats.ngos }}</div>NGO profiles</div></div>
+  <div class="col-6 col-md"><div class="stat"><div class="num">{{ stats.listings }}</div>Listings</div></div>
+  <div class="col-6 col-md"><div class="stat"><div class="num">{{ stats.pledges }}</div>Pledges (sim.)</div></div>
+  <div class="col-12 col-md"><div class="stat"><div class="num">₹{{ '{:,.0f}'.format(stats.pledge_total) }}</div>Simulated total</div></div>
+</div>
+
+<div class="d-flex flex-wrap gap-2 mb-4">
+  {% for s in by_status %}<span class="badge text-bg-{{ s.status|badge }} fs-6">{{ s.status|pretty }}: {{ s.n }}</span>{% endfor %}
+</div>
+
+<h5>Users</h5>
+<div class="table-responsive card mb-4"><table class="table table-sm align-middle mb-0">
+  <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Active</th><th></th></tr></thead>
+  <tbody>{% for u in users %}
+    <tr><td>{{ u.name }}</td><td>{{ u.email }}</td><td>{{ u.role|pretty }}</td>
+      <td>{{ '✔' if u.is_active else '✖' }}</td>
+      <td class="text-end">{% if u.user_id != current_user['user_id'] %}
+        <form method="post" action="{{ url_for('admin_toggle_user', user_id=u.user_id) }}" class="d-inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-sm btn-outline-{{ 'danger' if u.is_active else 'success' }}">{{ 'Disable' if u.is_active else 'Enable' }}</button>
+        </form>{% endif %}</td></tr>
+  {% endfor %}</tbody>
+</table></div>
+
+<h5>Listings</h5>
+<div class="table-responsive card mb-4"><table class="table table-sm align-middle mb-0">
+  <thead><tr><th>#</th><th>Title</th><th>Donor</th><th>Category</th><th>Qty</th><th>Collect by</th><th>Status</th><th></th></tr></thead>
+  <tbody>{% for l in listings %}
+    <tr><td>{{ l.listing_id }}</td><td>{{ l.title }}</td><td>{{ l.donor_name }}</td><td>{{ CATEGORIES.get(l.category) }}</td>
+      <td>{{ '%g'|format(l.quantity) }} {{ l.unit }}</td><td>{{ l.available_until|dt }}</td>
+      <td><span class="badge text-bg-{{ l.status|badge }}">{{ l.status|pretty }}</span></td>
+      <td><a class="btn btn-sm btn-outline-success" href="{{ url_for('listing_detail', listing_id=l.listing_id) }}">Open</a></td></tr>
+  {% endfor %}</tbody>
+</table></div>
+
+<h5>Latest simulated pledges</h5>
+<div class="table-responsive card"><table class="table table-sm mb-0">
+  <thead><tr><th>Date</th><th>Contributor</th><th>Amount</th><th>Purpose</th><th>Organisation</th></tr></thead>
+  <tbody>{% for p in pledges %}
+    <tr><td>{{ p.created_at|dt }}</td><td>{{ p.contributor }}</td><td>₹{{ '%.2f'|format(p.amount) }}</td>
+      <td>{{ p.purpose }}</td><td>{{ p.ngo_name or 'General fund' }}</td></tr>
+  {% else %}<tr><td colspan="5" class="text-muted">None.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

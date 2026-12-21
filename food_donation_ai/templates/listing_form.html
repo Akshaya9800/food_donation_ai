@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if editing else 'New' }} listing{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-8">
+<div class="card"><div class="card-body p-4">
+  <h3 class="mb-3">{{ 'Edit listing' if editing else 'Create a donation listing' }}</h3>
+  <form method="post" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="mb-3"><label class="form-label" for="title">Title</label>
+      <input class="form-control {{ 'is-invalid' if errors.title }}" id="title" name="title" maxlength="100"
+             value="{{ form.get('title','') }}" placeholder="e.g. Lunch buffet leftovers" required>
+      <div class="invalid-feedback">{{ errors.title }}</div></div>
+
+    <div class="row">
+      <div class="col-md-6 mb-3"><label class="form-label" for="category">Category</label>
+        <select class="form-select {{ 'is-invalid' if errors.category }}" id="category" name="category" required>
+          <option value="">Choose…</option>
+          {% for key, label in CATEGORIES.items() %}
+            <option value="{{ key }}" {{ 'selected' if form.get('category') == key }}>{{ label }}</option>
+          {% endfor %}
+        </select><div class="invalid-feedback">{{ errors.category }}</div></div>
+      <div class="col-md-3 mb-3"><label class="form-label" for="quantity">Quantity</label>
+        <input class="form-control {{ 'is-invalid' if errors.quantity }}" id="quantity" name="quantity" type="number"
+               step="any" min="0" value="{{ form.get('quantity','') }}" required>
+        <div class="invalid-feedback">{{ errors.quantity }}</div></div>
+      <div class="col-md-3 mb-3"><label class="form-label" for="unit">Unit</label>
+        <select class="form-select {{ 'is-invalid' if errors.unit }}" id="unit" name="unit" required>
+          {% for u in UNITS %}<option {{ 'selected' if form.get('unit') == u }}>{{ u }}</option>{% endfor %}
+        </select><div class="invalid-feedback">{{ errors.unit }}</div></div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 mb-3"><label class="form-label" for="location">Pickup area</label>
+        <select class="form-select {{ 'is-invalid' if errors.location }}" id="location" name="location" required>
+          <option value="">Choose…</option>
+          {% for a in AREAS %}<option {{ 'selected' if form.get('location') == a }}>{{ a }}</option>{% endfor %}
+        </select><div class="invalid-feedback">{{ errors.location }}</div></div>
+      <div class="col-md-6 mb-3"><label class="form-label" for="available_until">Collect by</label>
+        <input class="form-control {{ 'is-invalid' if errors.available_until }}" id="available_until" name="available_until"
+               type="datetime-local" value="{{ form.get('available_until','') }}" required>
+        <div class="invalid-feedback">{{ errors.available_until }}</div></div>
+    </div>
+
+    <div class="mb-3"><label class="form-label" for="description">Description <span class="text-muted">(used for text matching)</span></label>
+      <textarea class="form-control {{ 'is-invalid' if errors.description }}" id="description" name="description" rows="3"
+                maxlength="500" placeholder="What is it, how was it packed, any allergens or storage notes?">{{ form.get('description','') }}</textarea>
+      <div class="invalid-feedback">{{ errors.description }}</div></div>
+
+    <div class="form-check mb-3">
+      <input class="form-check-input {{ 'is-invalid' if errors.safety_confirmed }}" type="checkbox" id="safety_confirmed"
+             name="safety_confirmed" {{ 'checked' if form.get('safety_confirmed') == 'on' or (editing and not errors) }}>
+      <label class="form-check-label" for="safety_confirmed">
+        I confirm this food was prepared, packed and stored hygienically and is fit for consumption, in line with
+        FSSAI guidance. The receiving organisation will make its own safety check.</label>
+      <div class="invalid-feedback">{{ errors.safety_confirmed }}</div>
+    </div>
+
+    <div class="d-flex gap-2">
+      <button class="btn btn-success" name="submit_action" value="publish">{{ 'Save changes' if editing else 'Publish & find NGOs' }}</button>
+      {% if not editing %}<button class="btn btn-outline-secondary" name="submit_action" value="draft">Save as draft</button>{% endif %}
+      <a class="btn btn-link" href="{{ url_for('donor_dashboard') }}">Cancel</a>
+    </div>
+  </form>
+</div></div>
+</div></div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}NGO dashboard{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div><h3 class="mb-0">{{ ngo.name }}</h3>
+    <span class="text-muted small">{{ ngo.area }} · capacity {{ ngo.capacity }} portions/day · radius {{ '%g'|format(ngo.service_radius_km) }} km</span></div>
+  <a class="btn btn-outline-success" href="{{ url_for('ngo_profile') }}">Edit profile &amp; needs</a>
+</div>
+
+{% macro listing_table(rows, with_actions) %}
+<div class="table-responsive card mb-4"><table class="table align-middle mb-0">
+  <thead><tr><th>Listing</th><th>Quantity</th><th>Area</th><th>Collect by</th><th>Match</th><th></th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr>
+      <td><a href="{{ url_for('listing_detail', listing_id=r.listing_id) }}">{{ r.title }}</a><br>
+          <span class="small text-muted">{{ CATEGORIES.get(r.category, r.category) }}</span></td>
+      <td>{{ '%g'|format(r.quantity) }} {{ r.unit }}</td>
+      <td>{{ r.location }}</td>
+      <td>{{ r.available_until|dt }}</td>
+      <td>{% if with_actions %}<strong class="text-success">{{ (r.score * 100)|round|int }}%</strong>
+          {% else %}<span class="badge text-bg-{{ r.listing_status|badge }}">{{ r.listing_status|pretty }}</span>{% endif %}</td>
+      <td class="text-end text-nowrap">
+        {% if with_actions %}
+        <form method="post" action="{{ url_for('match_respond', match_id=r.match_id) }}" class="d-inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button name="decision" value="accept" class="btn btn-success btn-sm">Accept</button>
+          <button name="decision" value="reject" class="btn btn-outline-danger btn-sm">Decline</button>
+        </form>{% endif %}
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6" class="text-muted">Nothing here.</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endmacro %}
+
+<h5>Recommended donations awaiting your review</h5>
+<p class="small text-muted">Check food safety, packaging and your ability to collect in time before accepting.</p>
+{{ listing_table(pending, true) }}
+
+<h5>Accepted donations</h5>
+{{ listing_table(active, false) }}
+
+{% if declined %}<h5>Recently declined</h5>{{ listing_table(declined, false) }}{% endif %}
+
+<h5>Current needs</h5>
+<ul>{% for n in needs %}<li><strong>{{ CATEGORIES.get(n.food_category) }}</strong> ({{ n.priority }}): {{ n.description }}</li>
+  {% else %}<li class="text-muted">No needs recorded — add some to improve recommendations.</li>{% endfor %}</ul>
+{% endblock %}

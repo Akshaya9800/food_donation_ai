@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Meal-funding pledges{% endblock %}
+{% block content %}
+<div class="alert alert-warning"><strong>Demonstration only.</strong> Pledges are stored as simulated records.
+  No payment is requested, collected or processed, and no organisation has agreed to receive these funds.</div>
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card"><div class="card-body p-4">
+      <h4 class="mb-3">Record a meal-support pledge</h4>
+      <form method="post" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="mb-3"><label class="form-label" for="amount">Amount (₹, simulated)</label>
+          <input class="form-control {{ 'is-invalid' if errors.amount }}" id="amount" name="amount" type="number" step="any" min="1"
+                 value="{{ form.get('amount','') }}" required><div class="invalid-feedback">{{ errors.amount }}</div></div>
+        <div class="mb-3"><label class="form-label" for="purpose">Purpose</label>
+          <select class="form-select {{ 'is-invalid' if errors.purpose }}" id="purpose" name="purpose" required>
+            {% for p in purposes %}<option {{ 'selected' if form.get('purpose') == p }}>{{ p }}</option>{% endfor %}
+          </select><div class="invalid-feedback">{{ errors.purpose }}</div></div>
+        <div class="mb-3"><label class="form-label" for="ngo_id">Organisation <span class="text-muted">(optional)</span></label>
+          <select class="form-select {{ 'is-invalid' if errors.ngo_id }}" id="ngo_id" name="ngo_id">
+            <option value="">Any / general fund</option>
+            {% for n in ngos %}<option value="{{ n.ngo_id }}" {{ 'selected' if form.get('ngo_id')|string == n.ngo_id|string }}>{{ n.name }}</option>{% endfor %}
+          </select><div class="invalid-feedback">{{ errors.ngo_id }}</div></div>
+        <div class="mb-3"><label class="form-label" for="note">Note <span class="text-muted">(optional)</span></label>
+          <input class="form-control" id="note" name="note" maxlength="200" value="{{ form.get('note','') }}"></div>
+        <button class="btn btn-success w-100">Record simulated pledge</button>
+      </form>
+    </div></div>
+  </div>
+  <div class="col-lg-7">
+    <h4>My pledges <span class="text-muted fs-6">(simulated total ₹{{ '%.2f'|format(total) }})</span></h4>
+    <div class="table-responsive card"><table class="table mb-0 align-middle">
+      <thead><tr><th>Date</th><th>Amount</th><th>Purpose</th><th>Organisation</th><th>Status</th></tr></thead>
+      <tbody>
+      {% for p in pledges %}
+        <tr><td>{{ p.created_at|dt }}</td><td>₹{{ '%.2f'|format(p.amount) }}</td><td>{{ p.purpose }}</td>
+            <td>{{ p.ngo_name or 'General fund' }}</td><td><span class="badge text-bg-secondary">{{ p.status }}</span></td></tr>
+      {% else %}<tr><td colspan="5" class="text-muted">No pledges yet.</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+  </div>
+</div>
+{% endblock %}

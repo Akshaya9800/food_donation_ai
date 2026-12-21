@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}My listings{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">My donation listings</h3>
+  <a class="btn btn-success" href="{{ url_for('listing_new') }}">+ New listing</a>
+</div>
+
+<div class="d-flex flex-wrap gap-2 mb-3">
+  {% for status, n in counts.items() %}
+    <span class="badge text-bg-{{ status|badge }} fs-6">{{ status|pretty }}: {{ n }}</span>
+  {% else %}
+    <span class="text-muted">No listings yet.</span>
+  {% endfor %}
+</div>
+
+{% if listings %}
+<div class="table-responsive card"><table class="table table-hover align-middle mb-0">
+  <thead><tr><th>Title</th><th>Category</th><th>Quantity</th><th>Area</th><th>Collect by</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for l in listings %}
+    <tr>
+      <td>{{ l.title }}</td>
+      <td>{{ CATEGORIES.get(l.category, l.category) }}</td>
+      <td>{{ '%g'|format(l.quantity) }} {{ l.unit }}</td>
+      <td>{{ l.location }}</td>
+      <td>{{ l.available_until|dt }}</td>
+      <td><span class="badge text-bg-{{ l.status|badge }}">{{ l.status|pretty }}</span></td>
+      <td class="text-end"><a class="btn btn-sm btn-outline-success" href="{{ url_for('listing_detail', listing_id=l.listing_id) }}">View</a></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endif %}
+{% endblock %}

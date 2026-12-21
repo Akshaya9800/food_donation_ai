@@ -1,0 +1,18 @@
+ngo_id,food_category,description,priority
+1,prepared_meals,Hot cooked rice meals sambar and vegetable curries for the daily community kitchen,high
+1,packaged_food,Packaged dry food for emergency meal kits,low
+2,groceries,Rice dal wheat flour and cooking oil for the children's kitchen,high
+2,bakery,Bread buns and plain cakes for children's breakfast and snacks,medium
+2,vegetables_fruits,Fresh vegetables and seasonal fruit for children's meals,medium
+3,prepared_meals,Soft cooked vegetarian meals suitable for elderly residents,medium
+3,vegetables_fruits,Fresh fruit and vegetables for elderly nutrition,medium
+4,groceries,Bulk grains pulses and oil for monthly family ration kits,high
+4,vegetables_fruits,Vegetables and fruit for weekly distribution,medium
+4,packaged_food,Sealed biscuits and dry snacks for ration kits,medium
+5,prepared_meals,Dinner meals for night shelter residents served after 7 pm,high
+5,bakery,Bread and buns for night shelter breakfast,medium
+6,vegetables_fruits,Fresh vegetables for neighbourhood families,low
+6,groceries,Basic groceries for pantry shelves,low
+7,packaged_food,Packaged snacks and biscuits for the after-school programme,medium
+7,bakery,Bakery items for training centre tea breaks,low
+8,prepared_meals,Cooked lunch meals and event leftovers in sealed containers,high

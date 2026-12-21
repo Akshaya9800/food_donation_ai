@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ error.code }}{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+  <h1 class="display-4">{{ error.code }}</h1>
+  <p class="lead">
+    {% if error.code == 403 %}You do not have permission to view this page.
+    {% elif error.code == 404 %}We could not find that page.
+    {% else %}{{ error.description }}{% endif %}
+  </p>
+  <a class="btn btn-success" href="{{ url_for('index') }}">Back to home</a>
+</div>
+{% endblock %}

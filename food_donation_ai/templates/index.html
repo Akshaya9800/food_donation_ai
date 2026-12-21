@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero rounded-4 p-4 p-md-5 mb-4 text-white">
+  <h1 class="display-6 fw-bold">Connect surplus food with the people who need it</h1>
+  <p class="lead mb-4">Publish a donation, and an AI-assisted engine ranks nearby NGOs that can accept it in time.
+    Humans review every recommendation.</p>
+  {% if current_user %}
+    <a class="btn btn-light btn-lg" href="{{ url_for(ROLE_HOME[current_user['role']]) }}">Go to my dashboard</a>
+  {% else %}
+    <a class="btn btn-light btn-lg me-2" href="{{ url_for('register') }}">Get started</a>
+    <a class="btn btn-outline-light btn-lg" href="{{ url_for('login') }}">Log in</a>
+  {% endif %}
+</section>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="card h-100"><div class="card-body">
+    <h5>🥘 Food &amp; grocery donations</h5>
+    <p class="text-muted mb-0">Individuals list surplus food or groceries with category, quantity, location and a collection deadline.</p>
+  </div></div></div>
+  <div class="col-md-4"><div class="card h-100"><div class="card-body">
+    <h5>🏪 Business food rescue</h5>
+    <p class="text-muted mb-0">Restaurants, bakeries, supermarkets and event organisers rescue suitable end-of-day surplus.</p>
+  </div></div></div>
+  <div class="col-md-4"><div class="card h-100"><div class="card-body">
+    <h5>💚 Meal-funding pledges</h5>
+    <p class="text-muted mb-0">Contributors record meal-support pledges. <strong>Simulated only</strong> — no payments.</p>
+  </div></div></div>
+</div>
+
+<div class="row g-3 text-center mb-4">
+  <div class="col-4"><div class="stat"><div class="num">{{ stats.listings }}</div>Listings</div></div>
+  <div class="col-4"><div class="stat"><div class="num">{{ stats.ngos }}</div>NGO profiles</div></div>
+  <div class="col-4"><div class="stat"><div class="num">{{ stats.pledges }}</div>Simulated pledges</div></div>
+</div>
+
+<h4>How it works</h4>
+<ol class="steps">
+  <li>Donor or business registers and publishes a listing.</li>
+  <li>Eligibility filters (category, capacity, distance, time) remove unsuitable NGOs.</li>
+  <li>TF-IDF text similarity and a weighted score rank the remaining NGOs, with reasons.</li>
+  <li>An NGO representative accepts or declines; status is tracked through collection and completion.</li>
+</ol>
+{% endblock %}

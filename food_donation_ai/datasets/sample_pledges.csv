@@ -1,0 +1,5 @@
+pledge_id,contributor_reference,amount,purpose,pledge_date,status
+1,demo_contributor_1,500,Daily community meals,2026-12-01,simulated
+2,demo_contributor_1,1200,Children's nutrition,2026-12-05,simulated
+3,demo_contributor_2,750,Elderly care,2026-12-10,simulated
+4,demo_contributor_2,2000,Emergency relief,2026-12-14,simulated

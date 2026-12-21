@@ -1,0 +1,8 @@
+body { background: #f6f8f6; }
+.hero { background: linear-gradient(135deg, #198754 0%, #0f5132 100%); }
+.stat { background: #fff; border: 1px solid #e3e8e3; border-radius: .75rem; padding: 1rem; color: #6c757d; }
+.stat .num { font-size: 1.8rem; font-weight: 700; color: #198754; }
+.card { border-color: #e3e8e3; }
+.steps li { margin-bottom: .4rem; }
+.timeline li { border-left: 3px solid #198754; padding: 0 0 .75rem .75rem; margin-left: .25rem; }
+.timeline li:last-child { padding-bottom: 0; }

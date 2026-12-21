@@ -1,0 +1,9 @@
+ngo_id,organisation_name,area,latitude,longitude,categories_supported,capacity,service_radius_km,needs_description,priority
+1,Demo Annam Meals Trust (Fictional),RS Puram,11.0070,76.9500,prepared_meals|packaged_food,300,12,Hot cooked rice meals sambar and curries for a daily community kitchen serving daily-wage workers,high
+2,Demo Hope Children's Home (Fictional),Saibaba Colony,11.0330,76.9400,groceries|bakery|vegetables_fruits|packaged_food,120,10,Rice dal flour fresh vegetables fruit bread and biscuits for children's meals and snacks,high
+3,Demo Elder Care Foundation (Fictional),Peelamedu,11.0243,77.0030,prepared_meals|bakery|vegetables_fruits,80,15,Soft cooked vegetarian meals bread and fresh fruit for elderly residents,medium
+4,Demo Green Basket Food Bank (Fictional),Gandhipuram,11.0183,76.9725,groceries|vegetables_fruits|packaged_food,1000,20,Bulk groceries grains pulses oil vegetables and packaged dry food for monthly family ration kits,medium
+5,Demo Shelter Night Kitchen (Fictional),Ukkadam,10.9900,76.9600,prepared_meals|bakery,150,10,Dinner meals bread buns and snacks for people at the night shelter,high
+6,Demo Vadavalli Community Pantry (Fictional),Vadavalli,11.0260,76.9040,groceries|vegetables_fruits,60,8,Fresh vegetables and basic groceries for neighbourhood families,low
+7,Demo Singanallur Women's Collective (Fictional),Singanallur,10.9985,77.0300,packaged_food|groceries|bakery,100,12,Packaged snacks biscuits and bakery items for after-school programme and women's training centre,medium
+8,Demo Race Course Street Kitchen (Fictional),Race Course,10.9960,76.9720,prepared_meals,200,12,Cooked lunch meals and event leftovers in sealed containers for street kitchen,high

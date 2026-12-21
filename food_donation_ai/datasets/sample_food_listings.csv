@@ -1,0 +1,9 @@
+listing_id,donor_type,food_title,category,quantity,unit,area,latitude,longitude,available_hours_from_now,description
+1,business,Restaurant lunch buffet surplus,prepared_meals,60,portions,Gandhipuram,11.0183,76.9725,3,Vegetarian lunch buffet leftovers rice sambar vegetable curry and curd rice packed in sealed containers
+2,business,Bakery end-of-day breads,bakery,40,packets,Peelamedu,11.0243,77.0030,6,Unsold bread loaves buns and plain cakes baked today
+3,individual,Bulk vegetables from family function,vegetables_fruits,25,kg,Vadavalli,11.0260,76.9040,24,Fresh tomatoes onions carrots and beans bought in bulk surplus after a function
+4,business,Supermarket near-date packaged biscuits,packaged_food,200,packets,Singanallur,10.9985,77.0300,48,Sealed biscuit and snack packets with several weeks of shelf life left
+5,individual,Wedding reception leftover meals,prepared_meals,150,portions,Race Course,10.9960,76.9720,2,Freshly cooked vegetarian meals from a reception packed in sealed containers
+6,individual,Rice dal and groceries,groceries,30,kg,Saibaba Colony,11.0330,76.9400,72,Unopened packs of rice dal wheat flour and cooking oil
+7,business,Fruit wholesaler surplus,vegetables_fruits,80,kg,Ukkadam,10.9900,76.9600,12,Ripe bananas papaya and guava that must be sold or distributed quickly
+8,business,Cafe sandwiches and buns,bakery,25,portions,RS Puram,11.0070,76.9500,4,Vegetable sandwiches and buns made this morning kept refrigerated

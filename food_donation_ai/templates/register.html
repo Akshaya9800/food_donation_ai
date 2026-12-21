@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-6">
+  <div class="card"><div class="card-body p-4">
+    <h3 class="mb-3">Create an account</h3>
+    <form method="post" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="mb-3"><label class="form-label" for="name">Full name</label>
+        <input class="form-control {{ 'is-invalid' if errors.name }}" id="name" name="name" value="{{ form.get('name','') }}" required>
+        <div class="invalid-feedback">{{ errors.name }}</div></div>
+      <div class="mb-3"><label class="form-label" for="email">Email</label>
+        <input class="form-control {{ 'is-invalid' if errors.email }}" id="email" name="email" type="email" value="{{ form.get('email','') }}" required>
+        <div class="invalid-feedback">{{ errors.email }}</div></div>
+      <div class="mb-3"><label class="form-label" for="role">I am a…</label>
+        <select class="form-select {{ 'is-invalid' if errors.role }}" id="role" name="role" required>
+          <option value="">Choose a role</option>
+          {% for key, label in roles.items() %}
+            <option value="{{ key }}" {{ 'selected' if form.get('role') == key }}>{{ label }}</option>
+          {% endfor %}
+        </select><div class="invalid-feedback">{{ errors.role }}</div></div>
+      <div class="row">
+        <div class="col-md-6 mb-3"><label class="form-label" for="password">Password</label>
+          <input class="form-control {{ 'is-invalid' if errors.password }}" id="password" name="password" type="password" required>
+          <div class="invalid-feedback">{{ errors.password }}</div></div>
+        <div class="col-md-6 mb-3"><label class="form-label" for="confirm">Confirm password</label>
+          <input class="form-control {{ 'is-invalid' if errors.confirm }}" id="confirm" name="confirm" type="password" required>
+          <div class="invalid-feedback">{{ errors.confirm }}</div></div>
+      </div>
+      <p class="small text-muted">Only your name and email are collected. Passwords are stored as salted hashes.</p>
+      <button class="btn btn-success w-100">Register</button>
+    </form>
+  </div></div>
+</div></div>
+{% endblock %}

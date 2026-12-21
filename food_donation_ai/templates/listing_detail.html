@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}{{ listing.title }}{% endblock %}
+{% block content %}
+{% set labels = {'C':'Category','Q':'Quantity / capacity','L':'Location','U':'Urgency / time','N':'Need priority','T':'Text similarity'} %}
+{% set weights = {'C':30,'Q':20,'L':20,'U':15,'N':10,'T':5} %}
+
+{% macro action_btn(action, label, style, confirm=None) %}
+  <form method="post" action="{{ url_for('listing_status', listing_id=listing.listing_id) }}" class="d-inline"
+        {% if confirm %}data-confirm="{{ confirm }}"{% endif %}>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="action" value="{{ action }}">
+    <button class="btn btn-{{ style }} btn-sm">{{ label }}</button>
+  </form>
+{% endmacro %}
+
+<div class="d-flex flex-wrap justify-content-between align-items-start mb-3 gap-2">
+  <div>
+    <h3 class="mb-1">{{ listing.title }}</h3>
+    <span class="badge text-bg-{{ listing.status|badge }} fs-6">{{ listing.status|pretty }}</span>
+    <span class="badge text-bg-light border">{{ listing.donor_type|pretty }} donor</span>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    {% if editable %}<a class="btn btn-outline-secondary btn-sm" href="{{ url_for('listing_edit', listing_id=listing.listing_id) }}">Edit</a>{% endif %}
+    {% if owner %}
+      {% if 'available' in transitions and listing.status == 'draft' %}{{ action_btn('publish','Publish & match','success') }}{% endif %}
+      {% if 'available' in transitions and listing.status == 'rejected' %}{{ action_btn('reopen','Re-run matching','primary') }}{% endif %}
+    {% endif %}
+    {% if (owner or is_accepted_ngo) and 'collected' in transitions %}{{ action_btn('collect','Mark collected','success') }}{% endif %}
+    {% if (owner or is_accepted_ngo) and 'completed' in transitions %}{{ action_btn('complete','Mark completed','dark') }}{% endif %}
+    {% if owner and 'cancelled' in transitions %}{{ action_btn('cancel','Cancel listing','outline-danger','Cancel this listing?') }}{% endif %}
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-5">
+    <div class="card mb-3"><div class="card-body">
+      <h6 class="text-muted text-uppercase small">Details</h6>
+      <dl class="row mb-0">
+        <dt class="col-5">Category</dt><dd class="col-7">{{ CATEGORIES.get(listing.category, listing.category) }}</dd>
+        <dt class="col-5">Quantity</dt><dd class="col-7">{{ '%g'|format(listing.quantity) }} {{ listing.unit }}</dd>
+        <dt class="col-5">Pickup area</dt><dd class="col-7">{{ listing.location }}</dd>
+        <dt class="col-5">Collect by</dt><dd class="col-7">{{ listing.available_until|dt }}</dd>
+        <dt class="col-5">Safety declaration</dt><dd class="col-7">{{ 'Confirmed by donor' if listing.safety_confirmed else 'Not confirmed' }}</dd>
+        <dt class="col-5">Description</dt><dd class="col-7">{{ listing.description or '—' }}</dd>
+        <dt class="col-5">Donor contact</dt>
+        <dd class="col-7">{% if show_contact %}{{ listing.donor_name }}<br><a href="mailto:{{ listing.donor_email }}">{{ listing.donor_email }}</a>
+          {% else %}<span class="text-muted">Shown after an NGO accepts</span>{% endif %}</dd>
+      </dl>
+    </div></div>
+
+    <div class="card"><div class="card-body">
+      <h6 class="text-muted text-uppercase small">Status history</h6>
+      <ul class="timeline list-unstyled mb-0">
+        {% for h in history %}
+          <li><span class="badge text-bg-{{ h.new_status|badge }}">{{ h.new_status|pretty }}</span>
+              <span class="small text-muted">{{ h.changed_at|dt }} · {{ h.who or 'system' }}</span>
+              {% if h.note %}<div class="small">{{ h.note }}</div>{% endif %}</li>
+        {% endfor %}
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card"><div class="card-body">
+      <h6 class="text-muted text-uppercase small">AI-assisted NGO recommendations</h6>
+      <p class="small text-muted">Score = 0.30·Category + 0.20·Quantity + 0.20·Location + 0.15·Urgency + 0.10·Need + 0.05·Text similarity.
+        Ineligible NGOs are filtered out before ranking. Recommendations support — never replace — human decisions.</p>
+      {% if not matches %}
+        <p class="mb-0">No recommendations yet{% if listing.status == 'draft' %} — publish the listing to run matching{% endif %}.</p>
+      {% endif %}
+      {% for m in matches %}
+        <div class="match border rounded p-3 mb-3 {{ 'opacity-50' if m.match_status == 'ineligible' }}">
+          <div class="d-flex justify-content-between align-items-center">
+            <div><strong>{{ m.ngo_name }}</strong> <span class="text-muted small">· {{ m.ngo_area }}</span></div>
+            <div>
+              {% if m.match_status != 'ineligible' %}<span class="fs-5 fw-bold text-success">{{ (m.score * 100)|round|int }}%</span>{% endif %}
+              <span class="badge text-bg-{{ m.match_status|badge }} {{ 'border text-dark' if m.match_status == 'ineligible' }}">{{ m.match_status|pretty }}</span>
+            </div>
+          </div>
+          {% if m.match_status != 'ineligible' %}
+            <div class="row g-2 mt-1">
+              {% for k in ['C','Q','L','U','N','T'] %}
+                <div class="col-6 col-md-4">
+                  <div class="small text-muted">{{ labels[k] }} <span class="text-body-tertiary">({{ weights[k] }}%)</span></div>
+                  <div class="progress" style="height:6px"><div class="progress-bar bg-success" style="width: {{ (m.components[k] * 100)|round|int }}%"></div></div>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+          <ul class="small mt-2 mb-0 ps-3">{% for r in m.reasons %}<li>{{ r }}</li>{% endfor %}</ul>
+        </div>
+      {% endfor %}
+    </div></div>
+  </div>
+</div>
+{% endblock %}
